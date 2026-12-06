@@ -9,6 +9,13 @@ const toggleSourcesBtn = document.getElementById('toggle-sources-btn');
 const closeSourcesBtn = document.getElementById('close-sources-btn');
 const newChatBtn = document.getElementById('new-chat-btn');
 
+
+function syncInitialSourcesDrawer() {
+    if (window.innerWidth <= 960) {
+        sourcesPanel.classList.add('collapsed');
+    }
+}
+syncInitialSourcesDrawer();
 // Auto-resize textarea
 queryInput.addEventListener('input', () => {
     queryInput.style.height = 'auto';
