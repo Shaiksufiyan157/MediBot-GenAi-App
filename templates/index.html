@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedRAG | Clinical Knowledge Assistant</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Marked.js for clean Markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">+</div>
+                <div>
+                    <h1>MedRAG</h1>
+                    <span class="badge">Hybrid + Cohere v3</span>
+                </div>
+            </div>
+
+            <button id="new-chat-btn" class="new-chat-btn">
+                <span>+</span> New Consultation
+            </button>
+
+            <div class="pipeline-status">
+                <h3>RAG Architecture</h3>
+                <ul>
+                    <li><span class="dot green"></span> Hybrid Vector/Keyword Search</li>
+                    <li><span class="dot blue"></span> Cohere Rerank (Top-3)</li>
+                    <li><span class="dot purple"></span> Groq Qwen-3.8-27B</li>
+                </ul>
+            </div>
+
+            <div class="sample-queries">
+                <h3>Sample Queries</h3>
+                <button class="sample-btn" data-query="What are the primary symptoms and causes of chronic cough?">Symptoms of chronic cough</button>
+                <button class="sample-btn" data-query="Explain first-line treatment protocols for hypertension.">Hypertension protocols</button>
+                <button class="sample-btn" data-query="What are the contraindications for beta-blockers?">Beta-blocker contraindications</button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-container">
+            <header class="chat-header">
+                <div>
+                    <h2>Clinical Knowledge Retrieval</h2>
+                    <p>Answers strictly grounded in retrieved medical documentation</p>
+                </div>
+                <button id="toggle-sources-btn" class="secondary-btn">
+                    Sources (<span id="source-count">0</span>)
+                </button>
+            </header>
+
+            <div id="messages-area" class="messages-area">
+                <div class="welcome-card">
+                    <div class="welcome-icon">🩺</div>
+                    <h3>How can I assist with your clinical query?</h3>
+                    <p>Ask a question below. I will retrieve relevant medical literature, rerank the top 3 passages, and synthesize an answer strictly from the verified context.</p>
+                </div>
+            </div>
+
+            <div class="input-wrapper">
+                <form id="chat-form" class="chat-form">
+                    <textarea 
+                        id="query-input" 
+                        rows="1" 
+                        placeholder="Ask a medical or clinical question..." 
+                        required
+                    ></textarea>
+                    <button type="submit" id="send-btn" aria-label="Send message">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+                <p class="disclaimer">AI responses are generated strictly from retrieved context. Always verify with primary clinical guidelines.</p>
+            </div>
+        </main>
+
+        <!-- Right Panel: Reranked Context Drawer -->
+        <aside id="sources-panel" class="sources-panel">
+            <div class="sources-header">
+                <h3>Reranked Context (Top 3)</h3>
+                <button id="close-sources-btn" class="icon-btn">&times;</button>
+            </div>
+            <div id="sources-list" class="sources-list">
+                <div class="empty-sources">
+                    Submit a query to inspect the Cohere-reranked passages used to generate the answer.
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
