@@ -6,7 +6,7 @@ from langchain_cohere import CohereRerank
 from tools.retrieval import hybrid_search
 import os
 import certifi
-from typing import TypedDict, Annotated,List
+from typing import TypedDict, Annotated,List,Dict
 import operator
 import uuid
 
@@ -33,6 +33,8 @@ prompt=ChatPromptTemplate.from_template(
         You are an expert AI system designer
         Answer the question using only the context below
         If you dont know the answer or dont have any context just say i dont have enough context to explain
+        Note: You should not explicitly say that you refering the context, just assume this is your internal knowledge
+        Dont should not say words like based on provided information or refering below text.
         Context:{context}
         Question:{question}
         """
@@ -52,6 +54,8 @@ class MedicalState(TypedDict):
     retrieved_docs:List[Document]
     reranked_docs:List[Document]
     context:str
+    sources:List[Dict]
+    
     
     
 
@@ -77,18 +81,19 @@ def get_context(state:MedicalState):
     return {
         "context":context
     }
-
     
 def run_llm(state:MedicalState):
     context=state["context"]
     query=state["query"]
+    state["sources"]=[d.metadata for d in state["reranked_docs"]]
     answer=chain.invoke({
         "question":query,
         "context":context
         })
     
     return {
-        "answer":answer.content
+        "answer":answer.content,
+        "sources":state["sources"]
         }
     
 # print(run_llm("what are the symptoms of coughs"))
@@ -116,5 +121,5 @@ def run_medical_agent(query:str):
         "query":query,
         }
     )
-    final_answer=result["answer"]
+    final_answer={"answer":result["answer"],"sources":result["sources"]}
     return final_answer

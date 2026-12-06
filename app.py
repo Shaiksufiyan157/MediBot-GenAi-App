@@ -132,13 +132,12 @@ async def home(request:Request):
     )
     
 
-@app.post("/")
+@app.post("/chat")
 def ask_ai(request_data:MedicalRequest):
     try:
         user_query=request_data.query
-        
         result=run_medical_agent(query=user_query)
-        return {"answer":result}
+        return {"answer":result["answer"],"sources":result["sources"]}
     except Exception as e:
         return {"error":"something went wrong"}
     
