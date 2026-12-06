@@ -48,7 +48,9 @@ def ask_ai(request_data:MedicalRequest):
     except Exception as e:
         return {"error":"something went wrong"}
     
-
+@app.get("/health")
+def health():
+    return {"success":"True"}
 @app.get("/favicon.ico")
 async def favicon():
     return JSONResponse(content={})    
