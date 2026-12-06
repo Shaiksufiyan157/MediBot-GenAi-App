@@ -1,9 +1,8 @@
-sentence-transformers
 langchain>=0.2.0
-flask
 pypdf
 python-dotenv
 pinecone
+fastapi
 langchain-pinecone>=0.1.0
 langchain-community
 langchain-classic
@@ -13,4 +12,6 @@ langchain-groq
 langchain-text-splitters
 langchain-huggingface   
 langchain-cohere
-gunicorn
+langchain-core
+fastembed
+uvicorn

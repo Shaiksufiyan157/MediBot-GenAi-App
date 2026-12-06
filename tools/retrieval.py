@@ -3,6 +3,7 @@ from langchain_pinecone import PineconeVectorStore, PineconeSparseVectorStore
 from langchain_pinecone.embeddings import PineconeSparseEmbeddings
 from pinecone import Pinecone, ServerlessSpec
 from langchain_classic.retrievers import EnsembleRetriever
+from langchain_community.embeddings import FastEmbedEmbeddings
 import os
 
 from dotenv import load_dotenv
@@ -19,8 +20,9 @@ dense_index_name = "medical-ai-agent"
 
 # sparse_index = pc.Index(sparse_index_name)
 def load_dense_embedding_model():
-    embeddings=HuggingFaceEmbeddings(
+    embeddings=FastEmbedEmbeddings(
         model_name='sentence-transformers/all-MiniLM-L6-v2',
+        cache_dir="/tmp/fastembed",
         )
     return embeddings
 
