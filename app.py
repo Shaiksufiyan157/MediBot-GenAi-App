@@ -40,7 +40,7 @@ async def home(request:Request):
     
 
 @app.post("/chat")
-def ask_ai(request_data:MedicalRequest):
+async def ask_ai(request_data:MedicalRequest):
     try:
         user_query=request_data.query
         result=run_medical_agent(query=user_query)
