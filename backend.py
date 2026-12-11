@@ -6,7 +6,7 @@ from langchain_cohere import CohereRerank
 from tools.retrieval import hybrid_search
 import os
 import certifi
-from typing import TypedDict, Annotated,List,Dict
+from typing import TypedDict,List,Dict
 import operator
 import uuid
 from langchain_core.chat_history import BaseChatMessageHistory, InMemoryChatMessageHistory
